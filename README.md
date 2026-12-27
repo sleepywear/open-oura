@@ -1,8 +1,25 @@
 # open_oura
 
+<p align="center">
+  <a href="https://github.com/sleepywear/open-oura/commits/main"><img src="https://img.shields.io/github/last-commit/sleepywear/open-oura/main?label=open-oura%20updated" alt="open-oura last commit" /></a>
+  <a href="https://github.com/sleepywear/open-oura/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT license" /></a>
+  <a href="https://github.com/sleepywear/ios"><img src="https://img.shields.io/badge/sleepywear-iOS-7356bf" alt="sleepywear iOS" /></a>
+  <a href="https://sleepywear.vercel.app"><img src="https://img.shields.io/badge/docs-sleepywear.vercel.app-blue" alt="sleepywear guides" /></a>
+</p>
+
+This is the [sleepywear](https://github.com/sleepywear) fork of [Th0rgal/open_oura](https://github.com/Th0rgal/open_oura). The sleepywear iOS app uses its ring protocol and Bluetooth sync.
+
 Reverse-engineering the Oura ring BLE protocol, plus reusable Rust libraries and
 a small independent, **cloud-free** client that reads your data straight from the
 ring.
+
+```mermaid
+flowchart LR
+    ring["Oura ring"] -->|Bluetooth| link["oura-link"]
+    link -->|Frames| protocol["oura-protocol"]
+    protocol -->|Samples| analysis["oura-analysis"]
+    analysis -->|Metrics| store["oura-store · SQLite"]
+```
 
 Looking for the app? The iOS app and web dashboard built on these crates live in
 [open_health](https://github.com/Th0rgal/open_health).
